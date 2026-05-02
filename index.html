@@ -1,1 +1,5253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBPL 2 Player Cards</title>
 
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7f6;
+    margin: 0;
+    padding: 15px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #1f4e78;
+}
+
+/* FILTER */
+.filter-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+select {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* HEADING */
+.heading {
+    margin: 25px 0 10px;
+    color: #2c3e50;
+    border-left: 5px solid #1f4e78;
+    padding-left: 10px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+/* CARD */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: 0.3s;
+    border-top: 5px solid #1f4e78;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* IMAGE */
+.photo-container {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eee;
+}
+
+.photo-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* CONTENT */
+.content {
+    padding: 12px;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #1f4e78;
+}
+
+.village {
+    color: #e67e22;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.info {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+.footer {
+    background: #f9f9f9;
+    padding: 8px 12px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🏏 NBPL 2 - Player Cards</h1>
+</div>
+
+<div class="filter-box">
+    <select id="villageFilter">
+        <option value="all">All Villages</option>
+    </select>
+</div>
+
+<div id="container"></div>
+
+<!-- ================= DATA SECTION ================= -->
+
+<div id="data" style="display:none;">
+
+```
+<!-- 👉 IMPORTANT: AHI TAMAM PLAYERS NA CARDS PASTE KAR -->
+
+<!-- Example (copy same format for all players) -->
+<div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1dMmV_cMgB2C0T1Ft5-wzJMaSDjmfN0Lq'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavin</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>UK Kikarla</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9737274363</span>
+        </div>
+    </div>   
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Raag</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi unnati</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>34</span>
+            <span class='phone'>📞 9054300024</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1k1dpf_MAUOyii_cx2LKoGorIo7-A2kix'>
+        </div>
+        <div class='content'>
+            <span class='name'>Amit</span>
+            <span class='village'>📍 Sanjan</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sanjan</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7016966241</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1wDnh6n21jfqi5MqFrMKYanD6mlsRbavo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bunty patel </span>
+            <span class='village'>📍 Khergam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khergam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8799134314</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/17vC0v9NvHh3knY8xoQ-zU0nEBxPwW-sJ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhaval Patel</span>
+            <span class='village'>📍 Dehli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Shivan 11 Dehli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9601853640</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ved Bhandari</span>
+            <span class='village'>📍 Kharadpada</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Kharadpada 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9737913794</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1-tQ98t5KWBofORDvJaLZIPypUGULB-6h'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mayank patel</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhagod xi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9712454551</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1ansC_h0VW7IQAJrTbi29G470xkpY3X_B'>
+        </div>
+        <div class='content'>
+            <span class='name'>Viral</span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>M B Salvav</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9824403056</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1DZIejXUANdxQeLpp-IiQSiEeqbmprEGv'>
+        </div>
+        <div class='content'>
+            <span class='name'>Revant Patel</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Off Spin</div>
+                <div><span class="label">Team:</span>Bhadeli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8866540828</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Appu Patel</span>
+            <span class='village'>📍 Silvassa</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Silvassa </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9898589700</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1TUsYiweofPVyCXVt5kAzTiv9t29M4fzp'>
+        </div>
+        <div class='content'>
+            <span class='name'>Heer patel</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay bhavani maa kikarla 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>36</span>
+            <span class='phone'>📞 8140891106</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1bhWfFjNU4MmqAAq0mC4AN0kngkpIvRqH'>
+        </div>
+        <div class='content'>
+            <span class='name'>Divyang Girish </span>
+            <span class='village'>📍 Kadaiya</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Kadaiya</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9978444405</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1mRgP_nTfofP7w-K6jTPrGnZFn7g1Q9Xi'>
+        </div>
+        <div class='content'>
+            <span class='name'>SMITH PATEL</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>UK XI KIKARLA </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>36</span>
+            <span class='phone'>📞 8140825133</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1AsrYgqUtzRHRDgEsHQb39qNHjniuSBtg'>
+        </div>
+        <div class='content'>
+            <span class='name'>Brijesh </span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Salvav </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9586473843</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1yJ6_I6sD1UNp6on-lX8CDmoVe-t7IVDA'>
+        </div>
+        <div class='content'>
+            <span class='name'>Krunal</span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Devka 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7698734775</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1bkD2feVu9Ym3ltfoRI9SBjdqP1gRrTR9'>
+        </div>
+        <div class='content'>
+            <span class='name'>MEHUL THAKOR </span>
+            <span class='village'>📍 Silvassa</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>SILVASSA </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9737707766</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Cbx5gVmXnlpZONIwpS2-sctFR-9H6Poq'>
+        </div>
+        <div class='content'>
+            <span class='name'>Harshal </span>
+            <span class='village'>📍 Silvassa</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Silvassa </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8866988714</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1L7r1WEtCzuDJ6zVAvb3e7254JcWsI75J'>
+        </div>
+        <div class='content'>
+            <span class='name'>Tej Bhandari</span>
+            <span class='village'>📍 Jarsing</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jarsing</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9316217124</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1sgHBtinb7k9W_bwi1uDmAzbJizGVCHnx'>
+        </div>
+        <div class='content'>
+            <span class='name'>UJJAVAL (UJJU)</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Pardi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9510408572</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1xEPRjfF_7jGZfvUnLLWxDv-4gfg9DKw0'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pragnesh Jarsing</span>
+            <span class='village'>📍 Jarsing</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jarsing 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 12</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Fa2dLO0PlOyBJBRYutovXsd49pl_tBaT'>
+        </div>
+        <div class='content'>
+            <span class='name'>Darpan Patel</span>
+            <span class='village'>📍 Umrsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Umrsadi xi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7359726061</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1rcoxlBkwSZv_3hxOnTVYl8NR_jvjZQry'>
+        </div>
+        <div class='content'>
+            <span class='name'>VENISH BHANDARI </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>PARDI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7990040745</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/15_D39FD8gSOsooIOtmOI3XcoT8nGhyU0'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pavan</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Off Spin</div>
+                <div><span class="label">Team:</span>Pardi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9913596061</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/18Rp2gSuPQA6RQWsmObyV1HFN3vyqFC2H'>
+        </div>
+        <div class='content'>
+            <span class='name'>Tushar </span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bordi-XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9096502007</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1J77FxbClEht5FZB2RnvTfKBb8PMlh8xD'>
+        </div>
+        <div class='content'>
+            <span class='name'>Anand</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9824195249</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1vB2aqDvpHr2wyJo6eQozWSZb9FATfWYd'>
+        </div>
+        <div class='content'>
+            <span class='name'>Darshan Patel</span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Salvav xi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7359651424</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1fVaGi8YRrq9x1PIK-RWzNijWSUU7mf4h'>
+        </div>
+        <div class='content'>
+            <span class='name'>Abhi patel </span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>MB IX SALVAV </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7046337734</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1hJxz2ZAdinVw6GmxjxJp2NmOCNt77zEf'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vibhav </span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Uk XI KIKARLA </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7359554271</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/18rDw17eCdWsn-X99PUO4YiGBzM3Wo6lY'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jay Patel</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 Bordi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 6351420617</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1sOjuw2Ci8reLJ8rEhP4Ua3GuERz7HTzy'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vibhav</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>UK XI KIKARLA </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7359554271</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Viviyan Bhandari</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Lion's Pratik </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 17</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1v4pVvUsE1LyAJWSWC5C53dTNWkulU25p'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jaynish bhandari</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Bhadeli 11 Jignesh</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>36</span>
+            <span class='phone'>📞 26</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1N1DBYQe4dnZlAm3eeyLUTG_2BARAMMAa'>
+        </div>
+        <div class='content'>
+            <span class='name'>Neel Bhandari </span>
+            <span class='village'>📍 Khergam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khergam</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9664599303</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1krlDhsGIrYJFsHbYuQrhZ9Oy2Z3Gk_Hp'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vaibhav bhandari </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BHADELI XI ( jignesh)</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9624644456</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1vz5RJcH3zRRuM_Qe1UnKKAlI8muBlsdQ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Priyank Patwl</span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>DEVKA XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 7203877787</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1qB5I-wg9RXzomSVP-_lNGwtRdKVcC6T9'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhruv patel </span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay Bhavani khadki</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 8140889059</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1yORlufYyyARDVA85sAMCW5b0IB6QKbXn'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jaynesh Bhandari</span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jay Bhavani Khadki - A</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9979400595</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1ct9AheL9zZaounGGR9JniztQA2mBNpJf'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dignesh patel</span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>salvav young star </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1fMlpS5mrK8CJAKtr4P7kNPqHqW_e2cg3'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jainam patel</span>
+            <span class='village'>📍 Daheli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Daheli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9157469777</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1b_58C_cEEeycCfwNdUGI57MAoPPVGkqO'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mehul</span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9714959456</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1DQAEkjRAeUqiwHbTzLDGYAcYS8MQu0vd'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavik bhandari</span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 8347976269</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1XRcs6YMvkiKZ7LEpxcenIf28eBxh9Kkc'>
+        </div>
+        <div class='content'>
+            <span class='name'>KRUSHIK BHANDARI </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pagu sports Pardi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 8000233294</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1sHjk89vPADgT_0ovCnosXqeRRMm7l2_L'>
+        </div>
+        <div class='content'>
+            <span class='name'>Shivang patel</span>
+            <span class='village'>📍 Jarsing</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jarsing</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 8347186937</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Qh5lIIGpABKiT1z4DOcvMw3GJFwk07m3'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nehal Bhandari </span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 7490092227</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1BTBLEgtqzRKLOjiGCe3QmBXeiLh59itD'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nirav</span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>34</span>
+            <span class='phone'>📞 9712054623</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/10jzBZ1TFyLgumHTX-o0-e7-VMkmV3qnC'>
+        </div>
+        <div class='content'>
+            <span class='name'>MEET PATEL </span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>KOTLAV 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9723270483</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1tLWOLVtyH3xbPgZ43HO6G16gtGAi_KEy'>
+        </div>
+        <div class='content'>
+            <span class='name'>Brijesh </span>
+            <span class='village'>📍 Khardpada </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Khardpada </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 7567071747</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Y8BlFtKCZFqsw-tX1ehVlAr1TvU1WiHW'>
+        </div>
+        <div class='content'>
+            <span class='name'>Chirag</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhagod xi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9904290550</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1-_w0OQ8DNIlXiU0mgKm89ENqhhht1dmr'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jash</span>
+            <span class='village'>📍 Daheli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Shivaan 11 daheli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7622878182</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1sZuiUoMXL1H8TjTntmyZlcgWVqWrBQDo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pritesh Patel </span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>MB XI SALVAV </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9824440270</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1pKGcKypA2DzI28rTfKfsaw12-r8YOS8Q'>
+        </div>
+        <div class='content'>
+            <span class='name'>Karan Bhandari</span>
+            <span class='village'>📍 Valsad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Maruti valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 7096728262</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1zexp62wshDPXmqBgoGCCLGvuTAnbEKkJ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Sahil</span>
+            <span class='village'>📍 Khergam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khergam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7015242048</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ronit</span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Devka Toofan </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9909393644</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1qQRoYag8I525o1SF6JDN_gjYA6-I6Qvi'>
+        </div>
+        <div class='content'>
+            <span class='name'>PRATIK</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>PARDI LIONS</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9624862407</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1jA5EunkN9IDU6Fn8Ks7I-LgAFWl8OhaN'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavikh Gajdhar</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Bhagod</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9904503997</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1VzKhF2O02VXyLBStZ385Mg5MbwHtit0u'>
+        </div>
+        <div class='content'>
+            <span class='name'>Viraj Patel</span>
+            <span class='village'>📍 Balitha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Balitha</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 7016185477</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1iNq1EoslTzARGTCIvMpgHR_k_2SKqqPa'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nirbhay Patel</span>
+            <span class='village'>📍 Balitha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Balitha XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7016042765</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1_4xHTTCZbc0vK3nF7FwebLbnGbnZu010'>
+        </div>
+        <div class='content'>
+            <span class='name'>Darpan Bhandari</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Pardi Unnati</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9081076957</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1TbMuQtZGLGiDMoSjVLrr0r37WcYNFSc8'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jeet bhandari</span>
+            <span class='village'>📍 Dunetha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Dunetha XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9054140928</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Y9axt7WpPJJPRblUDFnPXvK2FsYv1VHH'>
+        </div>
+        <div class='content'>
+            <span class='name'>Abhi Bhandari </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Unnati -Xl Pardi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8320389217</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1vh4nVOdvgNz4t9DsOYMjXNyEhuX8I5b_'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ronit Patel</span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>SALVAV MB XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7573076484</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/15b8KtR55l_-Bi9BzpdaRyz9UIVaeUTZa'>
+        </div>
+        <div class='content'>
+            <span class='name'>Milan (milu) </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9687944516</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1a0zRNycnUBGoshf3rYYLYkbpETwjHkgZ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jay</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhagod</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7069694517</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Priyank Patel </span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9974679230</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/15fOnNu6pcgfCTEh-ScU3ko6KDKGvdc9U'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mann bhandari </span>
+            <span class='village'>📍 Unnati XI </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Unnati XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7984383472</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/11MtkvsCg8TXOOGvb6vRc4EE7JX4QpIe-'>
+        </div>
+        <div class='content'>
+            <span class='name'>Sandip Bhandari </span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>U K XI Kikarla </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9824342707</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1eqh0HS6ly4tGgHFzvtsvqcv8L50srZMm'>
+        </div>
+        <div class='content'>
+            <span class='name'>Darpan Bhandari</span>
+            <span class='village'>📍 Dunetha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Dunetha</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9974776869</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1v2w_zbYJQmbemRojcFGCg6MVGqPITJsX'>
+        </div>
+        <div class='content'>
+            <span class='name'>Digant</span>
+            <span class='village'>📍 Jarsing</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jarsing 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9924418419</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1L9NfqIBHcBbXaT7gylL3h9V3KFZxsj9R'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhruvil </span>
+            <span class='village'>📍 Khergam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khergam 11 </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9081929254</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1IhB0qDBUuVm8LNRk1ohSRH0fBI1_gjoa'>
+        </div>
+        <div class='content'>
+            <span class='name'>Aksh patel </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhadeli Xl nikunj </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9723467532</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1pHxOmqSnQCRDDS5YiQedEBVU3SZjT0BM'>
+        </div>
+        <div class='content'>
+            <span class='name'>Aksh patel </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhadeli nikunj XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9723467532</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1tdATYlckfdYAj_dRqNa2qTNgU6WgeGXw'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pratik Bhandari </span>
+            <span class='village'>📍 Udwada</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jay Jalaram Udwada Gam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 8758772564</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1a4q8ZYaJM4xWwL6rcWSWRYW8p0BN02ut'>
+        </div>
+        <div class='content'>
+            <span class='name'>MILAN patel </span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Bhagod 11 </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8320289890</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1170Ecn7o5im0lBPVXqS-Y3G9BruRVDUr'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dharmik </span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9081003589</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1g_UABCLevtNGSg4ckieVw7w7LY7vu_dP'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jigar M bhandari </span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Devka toofan </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9737713146</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1xtwdsUHnuS8-BBuzy7srkm8F-DceHxRt'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhruv</span>
+            <span class='village'>📍 Kachigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Kachigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>34</span>
+            <span class='phone'>📞 6355413553</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1fv0OmOWDzHvrXhwkr2TpTjwMr-hIQgHe'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jay  Amit Patel </span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Rk 11 Bordi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9673493411</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/13np4RJcS3JRycsJTcnH2PPetTCyKcvhq'>
+        </div>
+        <div class='content'>
+            <span class='name'>Sanket Bhandari </span>
+            <span class='village'>📍 Sanjan</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sanjan</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7359268161</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1NeQhDa2h8vfE1e_t8w4CWyZ4MqR6hm_i'>
+        </div>
+        <div class='content'>
+            <span class='name'>KEYUR PATEL</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>UNNATI XI PARDI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9033136982</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>HIYAN SANCHIT PATEL</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay Bhavani UK XI Kikarla B</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>30</span>
+            <span class='phone'>📞 9374820479</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>VICKY</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Unnati </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9687510099</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1cshfMqYpoPA_6v-rOzzLONpVaDlxrebt'>
+        </div>
+        <div class='content'>
+            <span class='name'>Shrey Bhandari </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Lions </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9054653960</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1peT59pv7qOK2iKIXrUbM8IqxRjiAy8WO'>
+        </div>
+        <div class='content'>
+            <span class='name'>Deep Patel</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhagod</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 6353964294</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/18wvqVP_2z--psrNEZyHJmU9J6ncxaFKr'>
+        </div>
+        <div class='content'>
+            <span class='name'>Swetal patel</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 07</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1da4KqGCUzWjUXsIgrO4_6UCMf61i6Xxl'>
+        </div>
+        <div class='content'>
+            <span class='name'>Kalpesh Patel </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pagu sports pardi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9898320975</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1_lM-OMync_jIaaEIKIHcdKBPwqKBxlRp'>
+        </div>
+        <div class='content'>
+            <span class='name'>RUCHIT BHANDARI </span>
+            <span class='village'>📍 Sanjan</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>SANJAN </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9537565038</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1kBjn9E0N89T_V5ExJCZmFxJU4-RqpQPN'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ronak Patel </span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Bhagod XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9723052839</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Kavya </span>
+            <span class='village'>📍 Jai bhavani uk </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jai bhavani uk </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>34</span>
+            <span class='phone'>📞 8980625352</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Kavya</span>
+            <span class='village'>📍 Jai bhavani ma uk</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jai bhavani ma uk</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>36</span>
+            <span class='phone'>📞 8980625352</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Neev Bhandari </span>
+            <span class='village'>📍 Jai Maa Bhavani uk</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jai Maa Bhavani uk</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>34</span>
+            <span class='phone'>📞 7046511027</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1BgOHSz7i4MDawEmuvFpt3qSIbQ_NERZQ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mayank bhandari </span>
+            <span class='village'>📍 Khattwada</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khattwada </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9727121333</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1ZOOSIkJmdCkdxAIo6uGfu3pq8Uhc6ym0'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavya patel</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Bordi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9714126700</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1gkZGF1G0BnGmgin7Snn7DnsRUDyVawD_'>
+        </div>
+        <div class='content'>
+            <span class='name'>Man bhandari</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 bordi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9054402074</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/16Uw2ek3NzbEjbRn33H8poxOO46hoo6jA'>
+        </div>
+        <div class='content'>
+            <span class='name'>Het patel</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 bordi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9054140823</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1YC5UsC6-dr-2mfSmu39bWnXyQgwkgmyn'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mayank</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9558169151</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1yxcJy-po4_C1hJ962aArFzNOtl6nlGy1'>
+        </div>
+        <div class='content'>
+            <span class='name'>Patel Sujal </span>
+            <span class='village'>📍 Jay bhavani khadaki 11</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay bhavani khadaki 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 6359574791</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1PRUDgH0YuU7q43Yc5fcw_9xka4bN5KoV'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pinkal patel</span>
+            <span class='village'>📍 Valsad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Maruti 11 valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8866236050</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1wQZ3rrsoUqehC9wrLNwm9vcOe3eX6Moa'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vrushang Patel</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Unnati 11 </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 6353221912</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/19HnT_IBQO8uhx8Cy2OufkAttPnwnmJGr'>
+        </div>
+        <div class='content'>
+            <span class='name'>Chinmay Patel</span>
+            <span class='village'>📍 Silvassa</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Silvassa</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9823859164</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1m2xyXCdfrKuYdkuc0Q7j1pdUmhhT9HB7'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vaibhav</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9510434398</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1FcgVvCvXrXSlAKIZlxl6ORqLS2vbwFem'>
+        </div>
+        <div class='content'>
+            <span class='name'>Yash</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhadeli Xi Nikunj </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9265378212</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1r3bXWttp9O7-nR1xrCHNISkq7uJDzQLG'>
+        </div>
+        <div class='content'>
+            <span class='name'>Hiren</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhadeli Nikunj</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9904073755</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1oTIqCHzg5ZwUzJQ0ha8SfUtLucMLuHQC'>
+        </div>
+        <div class='content'>
+            <span class='name'>Umang Patel </span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 Bordi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9558879618</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1ehBa2_OWCNRCw7qk7DdBWcrU1L1WyaOg'>
+        </div>
+        <div class='content'>
+            <span class='name'>Divyesh Bhandari </span>
+            <span class='village'>📍 Khattalwada XI</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khattalwada XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7567989696</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1LeWvF8b0Vu0aNK7W181Ak7mxWkno8fSv'>
+        </div>
+        <div class='content'>
+            <span class='name'>Himil</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi striker</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9574634550</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1eee_5vz1P40wbgt9NZnbMhul4hdAHfCD'>
+        </div>
+        <div class='content'>
+            <span class='name'>Het(Hilu) Patel</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Off Spin</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 7359757090</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1mWAoqIaRcEUHiEANdGKVxiMBysnfR_nP'>
+        </div>
+        <div class='content'>
+            <span class='name'>Akshit Bhandari </span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9624860404</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1MQWOm_JsC-rJuuIo8dk5pvrMqKrdYBNH'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mitesh </span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay bhavani kikarla </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9898006259</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1I8PEOAeB3ZIi3VaW3uZtqME8hf43bMgd'>
+        </div>
+        <div class='content'>
+            <span class='name'>Harsh bhandari </span>
+            <span class='village'>📍 Udwada</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jay jalaram Udwada gam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8758976969</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1KULv7d9Dqx8bMzkN2iEMS3X0LQ-nzTpi'>
+        </div>
+        <div class='content'>
+            <span class='name'>Milan(milu) </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi lions</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9687944516</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1NUem7Wp5ToebDTKuK4U8e8-MttCojSOi'>
+        </div>
+        <div class='content'>
+            <span class='name'>Shrey Patel </span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8141179776</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1vN-6feiWsqc4CFLDGr0VlIYKGFcUHN5Q'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavin patel</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Bhadeli sai </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9727782472</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/11dy1rJAu_8vtYW19-Ou3lfpRKTKsSZI4'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ronit</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhadeli </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 7043773199</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/11sMhLtmtHe95ZO4Uo2TaOYwL6THUREQj'>
+        </div>
+        <div class='content'>
+            <span class='name'>Tej Bhandari</span>
+            <span class='village'>📍 Jarsing</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jarsing</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9316217124</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Td-R6YGjv0qxhny8I1nVhckytD8CYy6_'>
+        </div>
+        <div class='content'>
+            <span class='name'>Divyesh patel</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Pardi lion's </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9586429444</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1cQgBgP2w6FwGOABasv1LQbt3XIrcrwJV'>
+        </div>
+        <div class='content'>
+            <span class='name'>Parth</span>
+            <span class='village'>📍 Pagu Sports</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pagu Sports</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9106339317</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Oj8Ryv9cZrh_mNSbGc6YQEvD0sWhOcG3'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ujjaval</span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Kotlav XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8141877247</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Ud1LdXAtDZYRwzQBqiagPXuEbrfP8X05'>
+        </div>
+        <div class='content'>
+            <span class='name'>Yagnik</span>
+            <span class='village'>📍 Khattalwada </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khattalwada </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7229021892</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1-F7uOC6Y2dYFK9QUAgFemPN0NoJk2jk2'>
+        </div>
+        <div class='content'>
+            <span class='name'>Neel Patel</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 6359467680</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1GreZ6CCEVu5Z1BmEUsiYOK6a_SbWUEXq'>
+        </div>
+        <div class='content'>
+            <span class='name'>Yash</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7698154743</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1kAHgSOVTX8xfA3USm5dvHCmYgSLxc5H0'>
+        </div>
+        <div class='content'>
+            <span class='name'>Keyur</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi A</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8155888552</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1QBzh3z9P3rXiu53VhnVL9mVHGvcJIdAz'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dev </span>
+            <span class='village'>📍 umarasdi A</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>umarasdi A</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>36</span>
+            <span class='phone'>📞 9274917228</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1mcInVbvprqQntSJW-91Sul2mtr55apzr'>
+        </div>
+        <div class='content'>
+            <span class='name'>Priyank bhandari </span>
+            <span class='village'>📍 Jarsing</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jarsing</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9624900565</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1w6-gV3LpfwzakBci_y04DFZuuQXElxYk'>
+        </div>
+        <div class='content'>
+            <span class='name'>Hemant Patel </span>
+            <span class='village'>📍 Udvadagam </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Udvadagam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9879368131</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1BBlEs1ORvP52q3D82vcYUt7Tgua3RImX'>
+        </div>
+        <div class='content'>
+            <span class='name'>Riyan Patel </span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jai Bhavani Khadki </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7359222149</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1dxSZes-pWfAO77BQlh1l0ho_mvJAQjdj'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jay</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Xl</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9904823448</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1d_6Qu9WJH0EjE69yDnH44eDpYiHXHV4z'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavesh</span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Kotlav </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 ---</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1czRjDp6mG4XGlpD8P21DEP-E1fBL0kpC'>
+        </div>
+        <div class='content'>
+            <span class='name'>HARDIK PATEL</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BHADELI XI JIGNESH </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9737155818</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1J3Fi6nOMeBZdthm18xcjhYId-uGxz_LM'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavin Bhandari</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Shree Ganesh Bhagod</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 97371 37264</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1fEyU6jv_Z7TbhbI6uTZGGyCMWHFtMLEI'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nikunj </span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9879934474</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>RAJ PATEL</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 7203849358</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1TjqSeDxWaOY2iWLegoz6hh-RqhWXblyI'>
+        </div>
+        <div class='content'>
+            <span class='name'>Kush Bhandari </span>
+            <span class='village'>📍 Balitha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Balitha </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7016345618</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1r-Nv4T2FGEzBLfjrK4UPserq8q_pSmyN'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dignesh patel</span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>salvav young star </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 ---</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1b34osE7DlLvjA3Oxc41Maeg7IMQt-lQr'>
+        </div>
+        <div class='content'>
+            <span class='name'>KRINCE BHANDARI </span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>UMARSADI XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 8849751705</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1DoiaVkn8qgPmTtU4Lu-Qt88bcAyS0wZs'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pranil patel </span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>RK 11 Bordi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 8530841991</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1M-karVOk93YyEd8A9BvXJirHK9FlhoqO'>
+        </div>
+        <div class='content'>
+            <span class='name'>Shivang patel</span>
+            <span class='village'>📍 Jarsing</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jarsing </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 8347186937</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1BGvJNC3YOkPnoKaP89t_vadxDPr4cAdS'>
+        </div>
+        <div class='content'>
+            <span class='name'>Suku</span>
+            <span class='village'>📍 Valsad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Maruti 11 valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9428278727</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1tbNRBxRSTyACRRdbb-YP8m0nfMJLtICy'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vishal</span>
+            <span class='village'>📍 Khattalwada XI</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khattalwada XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9898158094</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1P_m6gK4WXfGviQ4taUfWpZ782b7lDPCx'>
+        </div>
+        <div class='content'>
+            <span class='name'>Hiren Patel</span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Kotlav</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9824777450</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1UOU36eSh4g03XuhhpK4RBD6kFS-ibFCD'>
+        </div>
+        <div class='content'>
+            <span class='name'>Hiren Patel</span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Kotlav</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9824777450</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/16CYpgwKnUOi71UDgMjV08ZjJoH-MuXOj'>
+        </div>
+        <div class='content'>
+            <span class='name'>Chirag bhandari </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Pardi unnati </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 7096004050</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Ba5BENWC1UAWXNmTQ979dFIxNcJlSuwq'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhruvil </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Pagu sports </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>36</span>
+            <span class='phone'>📞 7874054606</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1tLnRBg7Ip67g0KQNcmH00IEDMlF1svTl'>
+        </div>
+        <div class='content'>
+            <span class='name'>Utsav Bhandari </span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khadki Bhagda 11 Amish</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 6355380668</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pinkal patel</span>
+            <span class='village'>📍 Valsad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Maruti 11 valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8866236050</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1BpMo5oAjmXXds9F1T9InB4dVqmRFAhgS'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jay Patel </span>
+            <span class='village'>📍 Bhathi karambeli </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhathi karambeli </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7990374506</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/19249vxcA0MoK_lzgRro9MwP3NQ9wJpO6'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavin Patel </span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Bhagod xi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9825149837</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1d3_XHDT_EMc8xyu0ZQHeSM5-3LRQwM7V'>
+        </div>
+        <div class='content'>
+            <span class='name'>Tushar </span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bordi-XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9096502007</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jemu</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BHADELI Xl Jignesh </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 8128044170</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1JElCBrHCsUez4rIRNqQmpsDRZdWjlvZA'>
+        </div>
+        <div class='content'>
+            <span class='name'>Abhi patel</span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>MB XI SALVAV </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7046337734</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/18yb2vAGOKMH33BlXzP3SDJbhiHUl4HyR'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhali </span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>KOTLAV XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9913133375</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1EpdnZU2cU5vVryfJ7k97l6UqdWSKOyCs'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vaibhav Bhadeli </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BHADELI XI (jignesh) </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9624644456</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1ECs4iQB4aMMOfEk-_j_pGto_fzSE4Ztp'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jaynish Bhandari</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Bhadeli 11 Jignesh</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9824574828</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1wRCj_pFYT_NujzE-NdZzFa0Kd6LGCA-B'>
+        </div>
+        <div class='content'>
+            <span class='name'>DHAVAL PATEL </span>
+            <span class='village'>📍 Balitha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>BALITHA </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9510988044</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1LoYJCn73JsLU7fEc8YHAtyqVjPxJZGEK'>
+        </div>
+        <div class='content'>
+            <span class='name'>Priyank </span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9974679230</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1R9PgRpY9ChTY-0jgi-jLFAB2TTaGyxD1'>
+        </div>
+        <div class='content'>
+            <span class='name'>Shubham Bhandari</span>
+            <span class='village'>📍 Sanjan</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> N/A</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sanjan</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9974121592</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1iPN0T3nMNPjuRssmks3EboQoVaXslz7Q'>
+        </div>
+        <div class='content'>
+            <span class='name'>DEEP PATEL</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Unnati </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8866789800</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Yagnik</span>
+            <span class='village'>📍 Sanjan</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sanjan</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 8866619698</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1M1lUK82KrOgU_ksSb7x-GIy5RxGJ_YGd'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhruvil </span>
+            <span class='village'>📍 Khergam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khergam 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9081929254</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1dmj1wZTzuKd_ogYGv-ho5S_J3_CyoKEq'>
+        </div>
+        <div class='content'>
+            <span class='name'>Chintan</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Uk kikarla</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9998970371</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1kansI70So0Kxbmeug_P3Nbf8K4Hchgg8'>
+        </div>
+        <div class='content'>
+            <span class='name'>CHITT PATEL</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BORDI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7875329011</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1W6pCVHa-WPruIRCMa72XbEJ3BD8e8mPC'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jigesh bhandari </span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Kotlav 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 8141780685</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1W-xS2OnufuId_FV1NEqvTHizlNAeCNlc'>
+        </div>
+        <div class='content'>
+            <span class='name'>Priyank Patel</span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>DEVKA XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 7203877788</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/19cJKQ9CsREeEeNsv9db5lB9S5Q86pKof'>
+        </div>
+        <div class='content'>
+            <span class='name'>Brijesh </span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>SALVAV (MB)</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9586473843</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1oasyrrgErqhmvyPW9InTU92XX0U6n0VO'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ronak Patel </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Pardi unnati </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9737896699</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1M_XKkKQKAh3GggpNA91fTvJnXAzwhMOd'>
+        </div>
+        <div class='content'>
+            <span class='name'>Brijesh </span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Salvav (MB)</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9586473843</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1PUX0ucmFTr03GUxh8zrxYaU3zyF3QiOU'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jatin Bhagat</span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Khadki bhagda Valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 ---</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1971Gwonn9rhx2DqnbC4T1XjfMIFNDgfp'>
+        </div>
+        <div class='content'>
+            <span class='name'>Marmik </span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jay Bhawani kikarla uk </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9574190009</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1NvklIebQrDiPInNc8re7FLrHpJMDx1Dd'>
+        </div>
+        <div class='content'>
+            <span class='name'>SMIT KINIYARA </span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>KOTLAV WORRIES </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 -</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1sYEHi3NJWC267K_3qUC6_--3E4xRnETc'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jayesh Bhandari</span>
+            <span class='village'>📍 Daman XI</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Daman XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9825955377</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1sSxRlkWrJuMkhhADVaewxPwx8mojMsyQ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Krish bhandari </span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khadki bhagda valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 45</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1kKTiQgyFuBhbmzP85eqcqR5PRmnVz0_n'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhruv umeshbhai patel </span>
+            <span class='village'>📍 Jay bhavani kikrla </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay bhavani kikrla </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8155885714</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1pQLeqoyT8ip_frIPsG9FQ8G63xvqHkcm'>
+        </div>
+        <div class='content'>
+            <span class='name'>Karan Bhandari</span>
+            <span class='village'>📍 Valsad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Maruti valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 7096728262</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1OdsSDfMOpb2lscFAZLpFUA7nEdlGcpUb'>
+        </div>
+        <div class='content'>
+            <span class='name'>Manish </span>
+            <span class='village'>📍 Kheirgam Tejas</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Kheirgam Tejas</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 16</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1OqXTXrhOJ3Nt1C44H9GxLdeqsJcoqfZR'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhaivat Thakor</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bordi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8983457897</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1J1BDRg6gVcdaQtaVHYlpH6iWdUuhqXmp'>
+        </div>
+        <div class='content'>
+            <span class='name'>Suku</span>
+            <span class='village'>📍 Maruti 11</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Maruti 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9428278727</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Denish Bhandari </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Pardi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 8866251066</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1BtvLVekGgK31FBruimyZrsWuAauvIjbJ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nirav patel</span>
+            <span class='village'>📍 Valsad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Valsad titan</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9687744270</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1--vYr2AGglLDp46seSxDQQR9Iit2v4ox'>
+        </div>
+        <div class='content'>
+            <span class='name'>MAYANK PATEL</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhagod xi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9712454551</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Jn6nBUUNnQ9bjAeewcdjshWctYS2XbGd'>
+        </div>
+        <div class='content'>
+            <span class='name'>NIKET PATEL</span>
+            <span class='village'>📍 Dunetha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>DUNETHA XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8758739058</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Rudrik </span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Jay bhavani khadki </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 7096629535</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/12OgWFrtpj0D3INqmnNYGz6qfeMD2gy2J'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jigar M bhandari </span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Devka toofan </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9737713146</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/12VwAKUdtlYjnbakum8DpSdSFqfK6Tigc'>
+        </div>
+        <div class='content'>
+            <span class='name'>Gaurav </span>
+            <span class='village'>📍 Marwad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Marwad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9904324889</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/15nMl9Msi9JioQrFk9-ddEWkpet9OfLM1'>
+        </div>
+        <div class='content'>
+            <span class='name'>Harshal</span>
+            <span class='village'>📍 Silvassa</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Silvassa </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8866988714</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1IAMWSGNWriGr3cDHXXvxr9AfB5RZ2jDK'>
+        </div>
+        <div class='content'>
+            <span class='name'>Karan bhandari </span>
+            <span class='village'>📍 Udwada</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Udwadagam 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9574473434</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1icxVXtPg1LKS-xsxooEuaTqSKEiqfJJQ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Keyur Patel</span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Devka jitesh </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9904065138</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1VFzAIKzCPG7gl3FO6zTc7R0YEcdHhSDL'>
+        </div>
+        <div class='content'>
+            <span class='name'>Krish Patel</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi-B</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 13</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Viral Bhandari</span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>SARIGAM </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9723385902</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/14nT6P8_ZsKOXxZoHK4lEiMEqAq1Y5E6n'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nayan Patel</span>
+            <span class='village'>📍 Daheli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Shivan 11 Daheli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9737134233</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1WJux4iPLdRrytDr1dtVxlsCqN46I9PWZ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Sachin Patel</span>
+            <span class='village'>📍 Daheli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Shivan 11 Daheli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8141928998</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1IR6Tiz52vJauz83XquQFekPxWyDgC08a'>
+        </div>
+        <div class='content'>
+            <span class='name'>Hemang </span>
+            <span class='village'>📍 Kachigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Kachigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 Hemang Bhandari </span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1kD4q2hboz4kFpqHD9BgCj_5Z7o34yGdR'>
+        </div>
+        <div class='content'>
+            <span class='name'>Neel</span>
+            <span class='village'>📍 Sanjan</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sanjan </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9313194985</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1VWgSBbaCI8aY6L6d8TpHBr3iGJkuAZ_W'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mayur bhandari </span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Jay bhavani Kikarla u k </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9723047505</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/10fbij8pzdZMDxspMAecU_jBlEgfftQ8x'>
+        </div>
+        <div class='content'>
+            <span class='name'>Akshay Patel</span>
+            <span class='village'>📍 Udwada</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay Jalaram Udwadagam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9925476347</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Sb2UKmF0gxTbBW6OXUIq9tMzvmvuTrvm'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mayank Patel </span>
+            <span class='village'>📍 Jay jalaram udawadagam </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Jay jalaram udawadagam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9978836940</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Girish patel</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Uk kikarla</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9824186070</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Seju</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sai XI Bhadeli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9978779120</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1xjUHLGU8VGHwStqkjcfRWZhKEA3OKPFi'>
+        </div>
+        <div class='content'>
+            <span class='name'>Keval Bhandari </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi Unnati XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8980239559</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1B1aLjiMulit-Zw_v9oeCVnw8g2bubAwI'>
+        </div>
+        <div class='content'>
+            <span class='name'>Chintan Bhandari</span>
+            <span class='village'>📍 Bhagod</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhagod Xl</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8200623305</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Y9x9HagqhVG-_0CTN4xnKw6M6aRibWm2'>
+        </div>
+        <div class='content'>
+            <span class='name'>Rahul Bhandari</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi strikers</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7383641827</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/13RFGfwBLJOWdaAgoZ_WddOfL6cdpCa41'>
+        </div>
+        <div class='content'>
+            <span class='name'>KUSH Bhandari </span>
+            <span class='village'>📍 Balitha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Balitha </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7016345618</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1UZOEDvrK4IW7qgWlpWXHJXFhz7jDsHwg'>
+        </div>
+        <div class='content'>
+            <span class='name'>Smit Bhandari </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhadeli XI Nikunj </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9924844888</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1qc_bA76eJw0C_i1hky5GnD2a0ncXDtz1'>
+        </div>
+        <div class='content'>
+            <span class='name'>Kalpesh (Ravu )</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 Kalpesh (Ravu)</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1HGvq3qrpvWywcPSVPJ7EdhT3GTPhlSPK'>
+        </div>
+        <div class='content'>
+            <span class='name'>Milan (milu) </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9687944516</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/13u_dr1DiQ2W-QMTtxp66uPcdejU-UfCy'>
+        </div>
+        <div class='content'>
+            <span class='name'>HITU</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BORDI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9879437042</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1ZBeDHQk9B8GuhYrOL50VI58Wm8v2WL_P'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nitin</span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9898770404</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1hD8MKcJAYv7w4m4f7cd9tY5a90m3ynZb'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavya Thakor</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 bordi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7875232422</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1C_xFUWAHxsuWOtdxvLJddlqxWDPUgOuh'>
+        </div>
+        <div class='content'>
+            <span class='name'>Tushar Bhandari </span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Sarigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 8511654347</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/179VmM8q8j92X33xfZaNUboZAbjCmrIds'>
+        </div>
+        <div class='content'>
+            <span class='name'>Montu</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Unnati xi pardi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7383006642</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1aWymkYimJX3Ntv9DaRtsGeTDAloZV74-'>
+        </div>
+        <div class='content'>
+            <span class='name'>Rakesh Patel </span>
+            <span class='village'>📍 Namdha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Namdha </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9824466796</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1vcpF79Zh9n4A8AjMHiYjFxbgTa9CncLm'>
+        </div>
+        <div class='content'>
+            <span class='name'>Smit Bhandari </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Pardi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 8866789811</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1HI9UrhUcxnTi7dvOUQHIP07QIFQhSHyE'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jitesh</span>
+            <span class='village'>📍 Devka</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Devka</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9662543929</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1UJug4ggYzUkkcrXJjiO_BvqRi1hdAuSV'>
+        </div>
+        <div class='content'>
+            <span class='name'>HARDIK PATEL </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BHADELI XI JIGNESH </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9737155818</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dignesh patel</span>
+            <span class='village'>📍 Salvav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>salvav young star </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 ---</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1OI5hgOJZtuJDi-EuFUkh4sbXC5LATeza'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jaynesh Bhandari</span>
+            <span class='village'>📍 Khadki</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Khadki - A</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9979400595</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1KkNp9D3K4KrTCZkjdiw-1CX1aj3tpNmq'>
+        </div>
+        <div class='content'>
+            <span class='name'>Drijesh Patel</span>
+            <span class='village'>📍 Marwad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Marwad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 7600522480</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mayank</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9558169151</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/15YsO2JntIL6hfcfMJuOdVOkneJ42gMt2'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pinkal</span>
+            <span class='village'>📍 Valsad</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Maruti 11 valsad</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8866236050</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1DdnTZIo4t6hTnxELeOFGG7S1WwLQC273'>
+        </div>
+        <div class='content'>
+            <span class='name'>Pragnesh </span>
+            <span class='village'>📍 Unnati xi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Unnati xi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9978207710</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1mUqbH9gorQ0a8Oiw0xg1MH3VVLGVNtMH'>
+        </div>
+        <div class='content'>
+            <span class='name'>Aksh patel </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BHADELI XI nikunj </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9723467532</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1qwpX5B-GoIaWrEhONgE-V_4Jcd2UdYpO'>
+        </div>
+        <div class='content'>
+            <span class='name'>Hiren</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Bhadeli Nikunj</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9904073755</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1fgQNy0yvF4w8vVjiuEy31HG4v2SALW56'>
+        </div>
+        <div class='content'>
+            <span class='name'>Brijesh</span>
+            <span class='village'>📍 Khardpada </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Khardpada </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 7567071747</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1MtUbhmWfICYA8FF0PGw9MIqZ4PmDUZuB'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vaibhav bhandari </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>BHADELI XI ( jignesh) </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9624644456</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/18-2v1klc1MdyvRldc7XeBAWaA02KqOF-'>
+        </div>
+        <div class='content'>
+            <span class='name'>Neel</span>
+            <span class='village'>📍 Khergam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khergam</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9664599303</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1hYlHkhmbsOEeNSj9goI9AjXNKn6xk-jI'>
+        </div>
+        <div class='content'>
+            <span class='name'>Jenish</span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>30</span>
+            <span class='phone'>📞 9081718810</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>SANCHIT</span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Jay Bhavani UK XI KIKARLA </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9374820479</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/13Z5TQ-CpkSID3bOLhbqwj-O0wNEG533B'>
+        </div>
+        <div class='content'>
+            <span class='name'>VENISH BHANDARI</span>
+            <span class='village'>📍 DAMAN 11</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>DAMAN 11</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7820923869</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1CqqNFXshaNbduNj_q3Fo1HQ85_j_PlLy'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ronak Patel </span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Pardi unnati </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9737896699</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1weOq9sbTFcTkZwebyG7NEcUDvfB-uZsP'>
+        </div>
+        <div class='content'>
+            <span class='name'>Umesh mohanbhai </span>
+            <span class='village'>📍 Kunta</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Kunta </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 9638332124</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1o0BIpAZGl3iw7DSG8ny4Q6dY6YEaWMtH'>
+        </div>
+        <div class='content'>
+            <span class='name'>Krish R Bhandari </span>
+            <span class='village'>📍 Daman XI </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Daman XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9265843929</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/182eSovegjiWVOxsxDLiMx8gr26kOVVQU'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ronak </span>
+            <span class='village'>📍 Sarigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sarigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 8758058566</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1nfqPBkGDXvF8xwNDLZT06jeIOPAQhY3M'>
+        </div>
+        <div class='content'>
+            <span class='name'>Nirbhay Patel</span>
+            <span class='village'>📍 Balitha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Balitha XI</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 7016042765</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1-H3LQmgPKWH9Zi1etNayPwDH1gHsLkV0'>
+        </div>
+        <div class='content'>
+            <span class='name'>Man bhandari </span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 bordi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9054402074</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Hemang</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Sanjpardi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 Hemangpatel</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1_B4xtrypG_UOJXlRApwNVZcqDxisEyom'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dipesh patel </span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Left Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Kotlav-XI </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 ---</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1DPE-FM--dVgy7CYsSEe2nRc-7T347u27'>
+        </div>
+        <div class='content'>
+            <span class='name'>Dhruv Kaushik Bhandari</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 Bordi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9699195261</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1U1Lfgj07YOc7tCt5U0Vx_GAohxT_C4Ko'>
+        </div>
+        <div class='content'>
+            <span class='name'>Shivang Bhandari</span>
+            <span class='village'>📍 Kachigam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Kachigam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>44</span>
+            <span class='phone'>📞 04</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Divyesh patel</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Bhadeli</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9725555432</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1QJsnXKf2fAOxGwnh8jLyU-U-2kbN7nuW'>
+        </div>
+        <div class='content'>
+            <span class='name'>TEJAS </span>
+            <span class='village'>📍 Kikarla</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>UK XI Kikarla </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9924621867</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1W8x8qmO5CmnHk1392xBfEwxTm_qwELfK'>
+        </div>
+        <div class='content'>
+            <span class='name'>Aarya appubhai patel</span>
+            <span class='village'>📍 Silvasaa </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Silvasaa </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 96247 89700 </span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1JlRxnjqCMvrtRO0gIjRFR4q05zy2v0yR'>
+        </div>
+        <div class='content'>
+            <span class='name'>Sahil</span>
+            <span class='village'>📍 Khergam</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Khergam </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7015242048</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1LQ1gUW61-o1xKmy082IQnCrln2iQNOtZ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ruchit</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> N/A</div>
+                <div><span class="label">Team:</span>Bhadeli Xi Nikunj </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9664974975</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/18y7-btl_p0V6Xtuk0F9cfX-4DPm7yJEZ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Mantra</span>
+            <span class='village'>📍 Kotlav</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Kotlav</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 8155012874</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1SBBsC9qZTIUuDaUZM8hleoYBJdTEwUSA'>
+        </div>
+        <div class='content'>
+            <span class='name'>Brijesh ( Ravi) Thakor</span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>New 11 Bordi</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7276853143</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1zROQHCdqIKxUKVPP1zHMTCWGaFlj-3Gf'>
+        </div>
+        <div class='content'>
+            <span class='name'>Ankit Patel</span>
+            <span class='village'>📍 Silvassa</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Left Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Silvassa</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 7600022341</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1QmqEdVvXIYnUpRHvettwWEDNnSnwF3xQ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Bhavik Patel</span>
+            <span class='village'>📍 Umarsadi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Umarsadi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9904010947</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1wYMucxxaWGJQf3BvlJ7DHj0_Fj3RMdsQ'>
+        </div>
+        <div class='content'>
+            <span class='name'>Vansh Bhandari </span>
+            <span class='village'>📍 Rising Star khaprwada </span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Rising Star khaprwada </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9510565114</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1nbnh4oAUeObmkex8RazctSnIHQmZi4KM'>
+        </div>
+        <div class='content'>
+            <span class='name'>Garv Raut </span>
+            <span class='village'>📍 Bordi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Rk11 bordi </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>38</span>
+            <span class='phone'>📞 9130448519</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1Zrmz36vkZIIAMXsuVDMvSNE-Rdu0w4xo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Amit Patel</span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>Bhadeli Nikuj</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>40</span>
+            <span class='phone'>📞 9825358834</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1sPmA5yQ48XEcELznaNOSdfk8O13nxQ28'>
+        </div>
+        <div class='content'>
+            <span class='name'>bhavin patel </span>
+            <span class='village'>📍 Bhadeli</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Off Spin</div>
+                <div><span class="label">Team:</span>bhadeli sai</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9727782472</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1EaqGvfvaScVA00m08D5nT2Y0Qeq5JewW'>
+        </div>
+        <div class='content'>
+            <span class='name'>Brijesh Bhandari </span>
+            <span class='village'>📍 Balitha</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Balitha Bhandariwad </div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 9898787798</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://lh3.googleusercontent.com/d/1dPVmKczC57I41USb7nwsGm3Lco6-CW0x'>
+        </div>
+        <div class='content'>
+            <span class='name'>Himil</span>
+            <span class='village'>📍 Pardi</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Faster</div>
+                <div><span class="label">Team:</span>Pardi strikers</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>42</span>
+            <span class='phone'>📞 9574634550</span>
+        </div>
+    </div>
+    
+
+    <div class='card'>
+        <div class="photo-container">
+            <img src='https://via.placeholder.com/300x400?text=No+Photo'>
+        </div>
+        <div class='content'>
+            <span class='name'>Smit bhandari</span>
+            <span class='village'>📍 Sanjan</span>
+            <div class='info'>
+                <div><span class='label'>Batting:</span> Right Hand</div>
+                <div><span class='label'>Bowling:</span> Right Arm Leg Spin</div>
+                <div><span class="label">Team:</span>Sanjan</div>
+            </div>
+        </div>
+        <div class='footer'>
+            <span class='badge'>46</span>
+            <span class='phone'>📞 7405129345</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+const cards = Array.from(document.querySelectorAll('#data .card'));
+const grouped = {};
+
+// GROUP BY VILLAGE
+cards.forEach(card => {
+    const village = card.querySelector('.village').innerText.trim();
+
+    if (!grouped[village]) grouped[village] = [];
+    grouped[village].push(card);
+});
+
+// SORT VILLAGES
+const villages = Object.keys(grouped).sort((a,b)=>a.localeCompare(b));
+
+const container = document.getElementById('container');
+const filter = document.getElementById('villageFilter');
+
+// ADD FILTER OPTIONS
+villages.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v;
+    opt.textContent = v;
+    filter.appendChild(opt);
+});
+
+// RENDER FUNCTION
+function render(selected = "all") {
+    container.innerHTML = "";
+
+    villages.forEach(village => {
+
+        if (selected !== "all" && selected !== village) return;
+
+        // HEADING
+        const heading = document.createElement('h2');
+        heading.className = "heading";
+        heading.textContent = `📍 ${village} (${grouped[village].length})`;
+
+        // GRID
+        const grid = document.createElement('div');
+        grid.className = "grid";
+
+        grouped[village].forEach(card => {
+            grid.appendChild(card.cloneNode(true));
+        });
+
+        container.appendChild(heading);
+        container.appendChild(grid);
+    });
+}
+
+// FILTER CHANGE
+filter.addEventListener('change', (e) => {
+    render(e.target.value);
+});
+
+// INITIAL LOAD
+render();
+
+</script>
+
+</body>
+</html>
